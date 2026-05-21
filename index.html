@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: white; color: black; text-align: center; padding-top: 100px; }
+        #horloge { font-size: 80px; font-weight: bold; margin-bottom: 20px; }
+        #date { font-size: 30px; }
+    </style>
+</head>
+<body>
+    <div id="horloge">00:00:00</div>
+    <div id="date">Lundi 1 Janvier</div>
+
+    <script>
+        function rafraichir() {
+            var d = new Date();
+            document.getElementById('horloge').innerHTML = d.toLocaleTimeString('fr-FR');
+            document.getElementById('date').innerHTML = d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+        }
+        setInterval(rafraichir, 1000);
+        rafraichir();
+    </script>
+</body>
+</html>
